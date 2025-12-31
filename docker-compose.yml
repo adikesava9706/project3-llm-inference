@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  llm-api:
+    build: .
+    container_name: llm-inference-api
+    ports:
+      - "8000:8000"
+    environment:
+      - TRANSFORMERS_CACHE=/app/cache
+    volumes:
+      - ./cache:/app/cache
